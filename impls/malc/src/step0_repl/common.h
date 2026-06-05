@@ -1,7 +1,8 @@
 #pragma once
 
 #include <stdio.h>
-// #include <stdlib.h>
+#include <stdlib.h>
+#include <string.h>
 
 typedef enum ERROR_CODES {
         ERROR_READ,

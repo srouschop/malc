@@ -1,15 +1,14 @@
-CC      = cc
-CFLAGS  = -Wall -Wextra -std=c99 -D_POSIX_C_SOURCE=200809L
-SRCS    = $(wildcard src/*.c)
-HDRS    = $(wildcard src/*.h)
-STEPS   = step0_repl
+CC     = cc
+CFLAGS = -Wall -Wextra -std=c99 -D_POSIX_C_SOURCE=200809L
+
+STEPS = step0_repl step1_read_print
 
 .PHONY: all clean
 
 all: $(STEPS)
 
-step0_repl: $(SRCS) $(HDRS)
-	$(CC) $(CFLAGS) -o $@ $(SRCS)
+$(STEPS): %:
+	$(CC) $(CFLAGS) -I src/$@ -o $@ $(wildcard src/$@/*.c)
 
 clean:
 	rm -f $(STEPS)
